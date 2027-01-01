@@ -198,7 +198,7 @@ def clearData() {
 def queryEnergyEndpoint() {
   if (debug) log.debug "Gathering energy metrics."
 
-  def today = timeToday("00:00").format("YYYY-MM-dd")
+  def today = timeToday("00:00").format("yyyy-MM-dd")
 
   def params = [
     uri: "${settings.url}",
@@ -406,7 +406,7 @@ def querySitePowerFlowEndpoint() {
 def updateTiles() {
   if (debug) log.debug "Updating tile information."
 
-  state.last_updated = new Date().format("YYYY-MM-dd HH:mm:ss")
+  state.last_updated = new Date().format("yyyy-MM-dd HH:mm:ss")
 
   // Null-safe retrieval of device attribute values before comparisons
   def production  = (device.currentValue("production")  ?: 0) as BigDecimal
